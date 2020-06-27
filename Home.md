@@ -18,8 +18,10 @@ $ npm start
 $ npm install redux react-redux
 $ npm install react-navigation react-navigation-header-buttons
 
-$ expo install react-native-gesture-handler
-$ expo install react-native-reanimated
+$ expo install react-native-gesture-handler react-native-reanimated react-native-screens
+
+?? npm install react-navigation-stack @react-native-community/masked-view react-native-safe-area-context
+?? npm install --save react-navigation-stack
 ```
 
 
