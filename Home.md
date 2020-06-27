@@ -26,6 +26,10 @@ $ expo install react-native-reanimated
 ### Creating files & folders
 * components
 * constants
+* data
+  * dummy-data.js
+* models
+  * product.js
 * navigations
 * screens
   * shop
@@ -39,3 +43,102 @@ $ expo install react-native-reanimated
 * store
   * actions
   * reducers
+
+
+
+## 162. The products overview screen (Setting up the Redux store)
+
+### <u>Project Code</u>
+#### `models/products.js`
+``` js
+class Product {
+  constructor(id, ownerId, title, imageUrl, description, price) {
+    this.id = id;
+    this.ownerId = ownerId;
+    this.title = title;
+    this.imageUrl = imageUrl;
+    this.description = description;
+    this.price = price;
+  }
+}
+
+export default Product;
+```
+
+#### `data/dummy-data.js`
+``` js
+import Product from "../models/product";
+
+const PRODUCTS = [
+  new Product(
+    "p1",
+    "u1",
+    "Red Shirt",
+    "https://cdn.pixabay.com/photo/2016/10/02/22/17/red-t-shirt-1710578_1280.jpg",
+    "A red t-shirt, perfect for days with non-red weather.",
+    29.99
+  ),
+
+  // more new Product()
+];
+
+export default PRODUCTS;
+```
+
+
+#### `screen/shop/ProductsOverviewScreen.js`
+``` js
+import React from "react";
+import { View, FlatList, StyleSheet } from "react-native";
+
+const ProductsOverviewScreen = (props) => {
+  return (
+    <View>
+      <FlatList />
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({});
+
+export default ProductsOverviewScreen;
+```
+
+
+#### `store/reducers/products.js`
+``` js
+import PRODUCTS from "../../data/dummy-data";
+
+const initialState = {
+  availableProducts: PRODUCTS,
+  userProducts: PRODUCTS.filter((product) => product.owerId === "u1"),
+};
+
+export default (state = initialState, action) => {
+  return state;
+};
+```
+
+
+### `app.js`
+``` js
+import { createStore, combineReducers } from "redux";
+import { Provider } from "react-redux";
+import productsReducer from "./store/reducers/products";
+
+const rootReducer = combineReducers({
+  products: productsReducer,
+});
+
+const store = createStore(rootReducer);
+
+export default function App() {
+  return (
+    <Provider store={store}>
+      <View style={styles.container}>
+        <Text>Redux store setup!</Text>
+      </View>
+    </Provider>
+  );
+}
+```
